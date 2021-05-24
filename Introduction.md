@@ -1,0 +1,11 @@
+### Entecoccus faecium
+
+![https://5.imimg.com/data5/BG/AG/MY-863101/enterococcus-faecium-500x500.png](E. faecium)
+######Photo from [indiamart](https://www.indiamart.com/proddetail/enterococcus-faecium-probiotics-8411604530.html)
+Enterococcus faecium is a multiresistant bacteria causing infections such as in urinary tract and bloodstream. It is opportunistic and therefore often found in hospitals. [[1]](https://pubmed-ncbi-nlm-nih-gov.ezproxy.its.uu.se/29162049/)
+In this study we aim to investigate which genes are responsible for growth in human serum to find potential targets for treatment drugs.
+To do this we need to assemble a representative genome of the bacteria and then compare the RNA expression of bacteria grown in human serum at body temperature to bacteria grown in optimal medium.
+
+
+## Citations
+1. Zhang, Xinglin et al. “RNA-seq and Tn-seq reveal fitness determinants of vancomycin-resistant Enterococcus faecium during growth in human serum.” BMC genomics vol. 18,1 893. 21 Nov. 2017, doi:10.1186/s12864-017-4299-9
