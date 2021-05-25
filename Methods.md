@@ -51,7 +51,7 @@ Questions:
 ###### What information can you get from the plots and reports given by the assembler (if you get any)? What intermediate steps generate informative output about the assembly?<br>
 I didn't get any of interest
 ###### How many contigs do you expect? How many do you obtain?<br>
-I expect at least 7 (circular genome and 6 plasmids) I have 10 contigs >1000bp. 
+I expect at least 7 (1 circular genome and 6 plasmids) I have 10 contigs >1000bp. 
 ###### What is the difference between a ‘contig’ and a ‘unitig’?<br>
 A contig is a continued sequence combining reads with overlaps. A unitig is a unique contig with no repeat conflicts or contradictory overlaps.
 ###### What is the difference between a ‘contig’ and a ‘scaffold’?<br>
