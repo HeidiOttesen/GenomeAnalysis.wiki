@@ -47,16 +47,23 @@ Options used: `-t 5 -k auto`
 Pilon version 1.24 was used to check for errors by combining/mapping illumina and NanoPore reads onto the canu PacBio assembly. 
 
 Questions:
-###### _What information can you get from the plots and reports given by the assembler (if you get any)?_<br>
-###### _What intermediate steps generate informative output about the assembly?_<br>
+###### _What information can you get from the plots and reports given by the assembler (if you get any)? What intermediate steps generate informative output about the assembly?_<br>
+I didn't get any of interest
 ###### _How many contigs do you expect? How many do you obtain?_<br>
+I expect at least 7 (circular genome and 6 plasmids) I have 10 contigs >1000bp. 
 ###### _What is the difference between a ‘contig’ and a ‘unitig’?_<br>
+A contig is a continued sequence combining reads with overlaps. A unitig is a unique contig with no repeat conflicts or contradictory overlaps.
 ###### _What is the difference between a ‘contig’ and a ‘scaffold’?_<br>
+Scaffolds are longer sequences including contigs and gaps are allowed between contigs, due to further information about the sequence structure and orientation, eg from paired-end reads.
 ###### _What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?_<br>
+Kmer is a way of sub-dividing reads to a given number of bases, this makes it easier to align and overlap, this makes mismatches easier to handle. What size Kmer to choose depends on coverage (more depth can use longer Kmer), error rate, complexity. Shorter Kmer is less sensitive to high error rates but are not good at handling repeats.
 ###### _Some assemblers can include a read-correction step before doing the assembly. What is this step doing?_<br>
+With error correction it does a quick multiple alignment of shorter reads on the longer reads and makes corrections where it sees fit. 
 ###### _How different do different assemblers perform for the same data?_<br>
+Every assembler has its strengths so it all depends on what type of data you have and what the genome actually looks like. Genome size, structure (number of chromosomes/plasmids), coverage, error rate etc. Some demand much more computer power or time.
 ###### _Can you see any other letter appart from AGTC in your assembly? If so, what are
 those?_<br>
+No (except for the contig headers ">xxxxx_xxxx")
 
 ### 3. Assembly Evaluation
 #### 3.1. Quast
@@ -68,6 +75,7 @@ Questions:
 ###### _What do measures like N50, N90, etc. mean? How can they help you evaluate the
 quality of your assembly? Which measure is the best to summarize the quality of
 the assembly (N50, number of ORFs, completeness, total size, longest contig ...)_<br>
+
 _How does your assembly compare with the reference assembly? What can have
 caused the differences?
 _Why do you think your assembly is better/worse than the public one?
