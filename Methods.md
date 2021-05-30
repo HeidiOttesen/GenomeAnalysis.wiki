@@ -136,11 +136,11 @@ module load gnuplot/5.2.7
 mummerplot -p mummerplot mummer_Pacbio_vs_illumina_Nanopore.mum
 gnuplot mummer_Pacbio_vs_illumina_Nanopore.gp
 ```
-
+![Gnuplot E745 reference vs my E745](https://github.com/HeidiOttesen/GenomeAnalysis/blob/9781215656c1c9fbee94ee5a506abebae036ad50/Report/Gnuplot_E745ref_vs_PB_ill_NP.jpg)
 
 ### 4. Annotation 
 #### 4.1. PROKKA
-Annotation was done using PROKKA
+Functional and Structural annotation was done using PROKKA
 ```
 module load bioinfo-tools
 module load prokka/1.45-5b58020
@@ -152,6 +152,7 @@ outdir="/domus/h1/heidio/GenomeAnalysis/04_Assembly_evaluation/1_PROKKA/3_PB_ill
 
 prokka --outdir $outdir --prefix $id $read1
 ```
+
 ![Artemis - PROKKA annotation](https://github.com/HeidiOttesen/GenomeAnalysis/blob/5bcad85bb19f36b21e0aa3ea5a4ee45c02fa7fe8/Report/Art_PROKKA.png)
 
 ### 5. Homology and synteny
