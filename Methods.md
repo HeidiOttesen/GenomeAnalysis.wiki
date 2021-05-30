@@ -11,11 +11,24 @@ First it shows a table with basic statistics which include total number of seque
 ![Illumina DNA Raw Read 1](https://github.com/HeidiOttesen/GenomeAnalysis/blob/263f4bbe2c3948eca30338577cb8436b48870364/Report/illumina_DNA_R1_per_base_quality.png) ![Illumina DNA Raw Read 2](https://github.com/HeidiOttesen/GenomeAnalysis/blob/263f4bbe2c3948eca30338577cb8436b48870364/Report/illumina_DNA_R2_per_base_quality.png)
 
 
+#### Questions: <br>
+###### What is the structure of a FASTQ file?<br>
+A FastQ file includes a series of individual reads/sequences, every read consists of four lines - the first line is a header which includes the sequence identifier and general information about the experiment run. the second line holds the sequence of bases in a specific read, the third line acts as a seperator with "+", the fourth line gives the quality score of each individual base. 
+###### How is the quality of the data stored in the FASTQ files? How are paired reads identified?<br>
+The phred score is stored by using ASCII characters (base 33 to 75) representing Q scores(0 to 42)
+###### How is the quality of your data?<br>
+See example pictures above. Most of the bases are luckily of high quality. The quality seems to dip slightly at the first few positions of each read, and then again at the end.
+###### What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?<br>
+The lower quality scores are mostly a technical bias, where it is harder for the base caller to distinguish the signals at beginning and end of the read.
+
+
 ### 1.2    Trimmomatic
 
 Trimmomatic version 0.36 was used to remove low quality bases and reads. <br>
 Options used: `PE -phred33 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36`<br>
-FastQC on the trimmed data did not show a great difference, the "raw" read files seem to have been trimmed before I received them. <br>
+FastQC on the trimmed data did not show a great difference, the "raw" read files seem to have been trimmed before I received them.
+
+
 
 ### 2.    Assembly
 #### 2.1. Canu
@@ -24,7 +37,9 @@ Assembly of the PacBio DNA reads, all 6 files, was done with canu assembler vers
 Spades version 3.14.1 was also used as de novo assembler on the different DNA reads. First for only illumina seperately, then with combinations, illumina and NanoPore and lastly illumina with NanoPore and PacBio. 
 Options used: `-t 5 -k auto`
 #### 2.3. Pilon
-Pilon version 1.24 was used to check for errors and correct based on consensus. First I did BWA-mapping illumina and NanoPore reads onto the canu PacBio assembly and then combining with Pilon. 
+Pilon version 1.24 was used to check for errors by combining/mapping illumina and NanoPore reads onto the canu PacBio assembly. 
+
+
 
 ### 3. Assembly Evaluation
 #### 3.1. Quast
@@ -55,4 +70,6 @@ Mapping was done using BWA
 
 
 ### Differential Expression (deseq2)
+#### Questions:
+
 
