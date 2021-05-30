@@ -1,3 +1,4 @@
+### Project
 * [Introduction](https://github.com/HeidiOttesen/GenomeAnalysis/wiki/Introduction)
 * [Methods](https://github.com/HeidiOttesen/GenomeAnalysis/wiki/Methods)
   * [1. Preprocessing](https://github.com/HeidiOttesen/GenomeAnalysis/wiki/Methods#2----assembly)
@@ -18,7 +19,7 @@
     * [6.1. BWA](https://github.com/HeidiOttesen/GenomeAnalysis/wiki/Methods#61-bwa-mapping)
     * [6.2. HTSeq](https://github.com/HeidiOttesen/GenomeAnalysis/wiki/Methods#62-read-counting-htseq)
     * [6.3. DeSeq2](https://github.com/HeidiOttesen/GenomeAnalysis/wiki/Methods#63-differential-expression-deseq2)
-Other:
+### Other:
 * [Project Plan](https://github.com/HeidiOttesen/GenomeAnalysis/blob/master/README.md#project-plan)
 * [Folders Structure](https://github.com/HeidiOttesen/GenomeAnalysis/blob/b57f824e2be54d682f32d9a684108f95f5e8b7d6/git_general/folders_structure.txt)
 * [Diary](https://github.com/HeidiOttesen/GenomeAnalysis/blob/b57f824e2be54d682f32d9a684108f95f5e8b7d6/git_general/diary.md)
