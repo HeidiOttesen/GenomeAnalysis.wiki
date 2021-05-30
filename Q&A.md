@@ -1,5 +1,15 @@
 ### Questions:
 Quality Check:
+###### What is the structure of a FASTQ file?<br>
+A FastQ file includes a series of individual reads/sequences, every read consists of four lines - the first line is a header which includes the sequence identifier and general information about the experiment run. the second line holds the sequence of bases in a specific read, the third line acts as a seperator with "+", the fourth line gives the quality score of each individual base. 
+###### How is the quality of the data stored in the FASTQ files? How are paired reads identified?<br>
+The phred score is stored by using ASCII characters (base 33 to 75) representing Q scores(0 to 42)
+###### How is the quality of your data?<br>
+See example pictures above. Most of the bases are luckily of high quality. The quality seems to dip slightly at the first few positions of each read, and then again at the end.
+###### What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?<br>
+The lower quality scores are mostly a technical bias, where it is harder for the base caller to distinguish the signals at beginning and end of the read.<br>
+
+Trimming:
 ###### How many reads have been discarded after trimming?<br>
 For illumina DNA reads 103 reads were removed out of 1666667 reads for both forward and reverse. 
 ###### How can this affect your future analyses and results?<br>
@@ -7,7 +17,7 @@ Since such a small amount of the total number of reads were removed, it probably
 ###### How is the quality of your data after trimming?<br>
 I still have some low quality bases at the end of the reads, there wasn't a great impact of the trimming.
 ###### What do the LEADING, TRAILING and SLIDINGWINDOW options do?<br>
-LEADING removes bases with low quality from the 5' end, TRAILING from the 3' end. SLIDINGWINDOW looks at a window of a given number of bases at the time and based on the average quality score it decides whether to remove or keep.
+LEADING removes bases with low quality from the 5' end, TRAILING from the 3' end. SLIDINGWINDOW looks at a window of a given number of bases at the time and based on the average quality score it decides whether to remove or keep. <br>
 
 Assembly:
 ###### What information can you get from the plots and reports given by the assembler (if you get any)? What intermediate steps generate informative output about the assembly?<br>
@@ -25,7 +35,7 @@ With error correction it does a quick multiple alignment of shorter reads on the
 ###### How different do different assemblers perform for the same data?<br>
 Every assembler has its strengths so it all depends on what type of data you have and what the genome actually looks like. Genome size, structure (number of chromosomes/plasmids), coverage, error rate etc. Some demand much more computer power or time. Also some assemblers use different techniques, like overlap graph (canu) vs de Bruijn graph (spades).
 ###### Can you see any other letter appart from AGTC in your assembly? If so, what are those?<br>
-No (except for the contig headers ">(xxxxx_xxxx)")
+No (except for the contig headers ">(xxxxx_xxxx)")<br>
 
 Assembly evaluation:
 ###### What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)<br>
@@ -37,7 +47,7 @@ It could be due to assembly tool difference, they used celera and I used canu (b
 Again there isn't a huge difference, but I seem to be missing some data in the plasmids.
 ###### (When running metaQuast for a metagenome, it may happen that very few contigs map back to the reference genomes.)
 ###### (Is this expected?)
-###### (Does that mean your assembly is bad? Why?)
+###### (Does that mean your assembly is bad? Why?)<br>
 
 Annotation:
 ###### What types of features are detected by the software? Which ones are more reliable a priori?
@@ -54,7 +64,7 @@ Because there are relatively fewer genes in eukaryotes (ex 90% genes in prokaryo
 1351. We get hypothetical protein when there is a protein coding pattern in the genome but no characterised homologue in the protein database. If we really want to figure out the function of such a sequence we could search for domain homology instead and see which functions the different domains of the protein tend to have.
 ###### How can you evaluate the quality of the obtained functional annotation?
 By comparative genomics - comparing with other well known and annotated relative species.
-###### (How comparable are the results obtained from two different structural annotation softwares?)
+###### (How comparable are the results obtained from two different structural annotation softwares?)<br>
 
 Synteny
 ###### How relevant is the output format that you choose?
@@ -64,9 +74,9 @@ Lower e-value (~0) means better match, so if I change the threshold to a higher 
 ###### How is the alignment score calculated?
 It is based on a scoring matrix like PAM or BLOSUM with certain penalties for gaps and mismatches in an alignment. (In this case we want the best local alignments for finding matches of the multiple functional sequences instead of a global alignment, trying to align the whole genome in the same order.)
 ###### How important is the number of threads when you blast against a database, or against a particular sequence?
-It can be very useful to increase the number of threads especially when blasting against a database, since then we can use more cores from the UppMax nodes at the same time, more efficient, time-saver. But for my relatively small sequences one core(/thread) is enough.
+It can be very useful to increase the number of threads especially when blasting against a database, since then we can use more cores from the UppMax nodes at the same time, more efficient, time-saver. But for my relatively small sequences one core(/thread) is enough.<br>
 
-Transcriptomics
+Transcriptomics <br>
 Mapping
 ###### What percentage of your reads map back to your contigs? Why do you think that is?
 For RNA from medium-grown Efaecium 98.7% of the reads mapped back on my assembly. Which is good.
@@ -77,7 +87,7 @@ For prokaryotes RNA tend to map better since there is no splicing. Mapping RNA r
 ###### What do you interpret from your read coverage differences across the genome?
 RNA-seq - instead of coverage we are (hopefully) seeing expression levels, some genes are expressed more than others.
 ###### Do you see big differences between replicates?
-No the sample replicates (under the same conditions) follow the same patterns of gene expression.
+No the sample replicates (under the same conditions) follow the same patterns of gene expression.<br>
 
 Post-Mapping
 ###### What is the structure of a SAM file, and how does it relate to a BAM file?
@@ -87,12 +97,12 @@ VCF, variant call format, stores the information of where the SNPs are found in 
 ###### (How many SNPs and INDELs do you get?)
 ###### (How is the quality of those variants?)
 ###### (What is the difference between the variant quality, the mapping quality and the fastq quality?)
-###### (How are these variantes distributed along the genome?)
+###### (How are these variantes distributed along the genome?)<br>
 
 HTSeq
 ###### What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
 Some of the genes have 0 counts and the highest expressed genes have ~1million counts. I don't have a threshold number but it looks like most genes are expressed (>10 counts) 
-###### (In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?)
+###### (In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?)<br>
 
 Differential Expression:
 ###### If your expression results differ from those in the published article, why could it be?
