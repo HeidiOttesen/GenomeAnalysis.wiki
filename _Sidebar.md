@@ -22,6 +22,7 @@
 * [Conclusions](https://github.com/HeidiOttesen/GenomeAnalysis/wiki/Conclusions)
 * [Q&A](https://github.com/HeidiOttesen/GenomeAnalysis/wiki/Q&A#questions)
 ### Other:
+* [Script Files](https://github.com/HeidiOttesen/GenomeAnalysis/tree/master/Scripts)
 * [Project Plan](https://github.com/HeidiOttesen/GenomeAnalysis/blob/master/README.md#project-plan)
 * [Folders Structure](https://github.com/HeidiOttesen/GenomeAnalysis/blob/b57f824e2be54d682f32d9a684108f95f5e8b7d6/git_general/folders_structure.txt)
 * [Diary](https://github.com/HeidiOttesen/GenomeAnalysis/blob/b57f824e2be54d682f32d9a684108f95f5e8b7d6/git_general/diary.md)
