@@ -126,8 +126,20 @@ quast.py -t 2 --scaffolds -o $out $indir/*.fasta
 ![Quast Report](https://github.com/HeidiOttesen/GenomeAnalysis/blob/cb8bf7e0f5b0fc0049098dd31575922e3947f1c4/Report/quast_stats.jpg)
 ![Quast plot](https://github.com/HeidiOttesen/GenomeAnalysis/blob/cb8bf7e0f5b0fc0049098dd31575922e3947f1c4/Report/quast_plot.jpg)
 
+#### 3.2. MUMmerplot
+To plot my assembly against the reference E745 from the article I used MUMmerplot
+```
+module load bioinfo-tools
+module load MUMmer/3.23
+module load gnuplot/5.2.7
 
-### Annotation 
+mummerplot -p mummerplot mummer_Pacbio_vs_illumina_Nanopore.mum
+gnuplot mummer_Pacbio_vs_illumina_Nanopore.gp
+```
+
+
+### 4. Annotation 
+#### 4.1. PROKKA
 Annotation was done using PROKKA
 ```
 module load bioinfo-tools
@@ -142,7 +154,8 @@ prokka --outdir $outdir --prefix $id $read1
 ```
 ![Artemis - PROKKA annotation](https://github.com/HeidiOttesen/GenomeAnalysis/blob/5bcad85bb19f36b21e0aa3ea5a4ee45c02fa7fe8/Report/Art_PROKKA.png)
 
-### Homology and synteny
+### 5. Homology and synteny
+#### 5.1. blastn
 I downloaded reference genomes of three other species (E. faecalis, E. casseliflavus, L. monocytogenes) and a different representative strain of E. faecium. 
 Then I ran blastn to do pair-wise whole genome alignment between my assembly and the downloaded genomes.
 ```
@@ -162,9 +175,9 @@ And visualized using Artemis act:
 ![E. casseliflavus vs E745](https://github.com/HeidiOttesen/GenomeAnalysis/blob/5bcad85bb19f36b21e0aa3ea5a4ee45c02fa7fe8/Report/act_E_cass_vs_E_faecium.png)
 ![L. monocytogenes vs E745](https://github.com/HeidiOttesen/GenomeAnalysis/blob/5bcad85bb19f36b21e0aa3ea5a4ee45c02fa7fe8/Report/act_L_mono_vs_E_faecium.png)
 
-## Transcriptomics
-###Mapping
-Mapping RNA-seq unto my annotated assembly was done using BWA.
+## 6. Transcriptomics
+#### 6.1. BWA Mapping
+Mapping RNA-seq transcripts unto my annotated assembly was done using BWA.
 ```
 module load bioinfo-tools
 module load samtools/1.10
@@ -229,7 +242,7 @@ cp *.bam *.bai $outdir/
 1298 + 0 with mate mapped to a different chr (mapQ>=5)
 ```
 
-### Read counting (HTSeq)
+#### 6.2. Read counting (HTSeq)
 Counting the number of transcript reads to every gene was done using HTSeq
 ```
 module load bioinfo-tools
@@ -265,7 +278,7 @@ ls -ahl $tmpdir/bam/
 cp -r $tmpdir/bam/*txt $outdir
 ```
 
-### Differential Expression (deseq2)
+#### 6.3. Differential Expression (deseq2)
 For evaluating the differential expression statistics I used [DeSeq2 in RStudio](https://github.com/HeidiOttesen/GenomeAnalysis/blob/5bcad85bb19f36b21e0aa3ea5a4ee45c02fa7fe8/Scripts/DESeq2.R)
 ![LFC MA Plot](https://github.com/HeidiOttesen/GenomeAnalysis/blob/5bcad85bb19f36b21e0aa3ea5a4ee45c02fa7fe8/Report/Rplot_DeSeq2_LFC_MAplot.png)
 ![LFC shrink MA Plot](https://github.com/HeidiOttesen/GenomeAnalysis/blob/5bcad85bb19f36b21e0aa3ea5a4ee45c02fa7fe8/Report/Rplot_DeSeq2_LFCshrink_MAplot.png)
