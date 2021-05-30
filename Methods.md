@@ -15,7 +15,8 @@ First it shows a table with basic statistics which include total number of seque
 
 Trimmomatic version 0.36 was used to remove low quality bases and reads. <br>
 FastQC on the trimmed data did not show a great difference, the "raw" read files seem to have been trimmed before I received them so I will continue with assembly and transcriptomics using the original files received. <br>
-`module load bioinfo-tools
+``
+module load bioinfo-tools
 module load trimmomatic/0.36 
 module load java/sun_jdk1.8.0_151
 
@@ -25,7 +26,8 @@ id="illumina"
 read1=$1 #forward
 read2=$2 #reverse
 
-java -jar $TRIMMOMATIC_HOME/trimmomatic.jar PE -phred33 $read1 $read2 ${id}.trimmomatic_r1_P ${id}.trimmomatic_r1_U ${id}.trimmomatic_r2_P ${id}.trimmomatic_r2_U TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36`
+java -jar $TRIMMOMATIC_HOME/trimmomatic.jar PE -phred33 $read1 $read2 ${id}.trimmomatic_r1_P ${id}.trimmomatic_r1_U ${id}.trimmomatic_r2_P ${id}.trimmomatic_r2_U TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+```
 
 
 ### 2.    Assembly
