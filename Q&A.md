@@ -48,8 +48,63 @@ Feature: |My assembly: |In the article:
 CDS: |3126 |3,046
 rRNA: |18 |18
 tRNA: |70 |71
-
 ###### Why is it more difficult to do the functional annotation in eukaryotic genomes?
+Because there are relatively fewer genes in eukaryotes (ex 90% genes in prokaryotes vs 1.3% genes in humans). Also there are introns in the genes, and most importantly due to the splicing function in eukaryotes - several exons from different genes can make up a protein.
 ###### How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?
+1351. We get hypothetical protein when there is a protein coding pattern in the genome but no characterised homologue in the protein database. If we really want to figure out the function of such a sequence we could search for domain homology instead and see which functions the different domains of the protein tend to have.
 ###### How can you evaluate the quality of the obtained functional annotation?
-###### How comparable are the results obtained from two different structural annotation softwares?
+By comparative genomics - comparing with other well known and annotated relative species.
+###### (How comparable are the results obtained from two different structural annotation softwares?)
+
+Synteny
+###### How relevant is the output format that you choose?
+It is very relevant, depending on what you are going to use the output for in the future steps. Since I wished to visualize with artemis ACT, I needed a tabular output (-oufmt 6).
+###### How do the resulting hits vary when you change the minimum e-value?
+Lower e-value (~0) means better match, so if I change the threshold to a higher value I will accept matches that are not as significant.
+###### How is the alignment score calculated?
+It is based on a scoring matrix like PAM or BLOSUM with certain penalties for gaps and mismatches in an alignment. (In this case we want the best local alignments for finding matches of the multiple functional sequences instead of a global alignment, trying to align the whole genome in the same order.)
+###### How important is the number of threads when you blast against a database, or against a particular sequence?
+It can be very useful to increase the number of threads especially when blasting against a database, since then we can use more cores from the UppMax nodes at the same time, more efficient, time-saver. But for my relatively small sequences one core(/thread) is enough.
+
+Transcriptomics
+Mapping
+###### What percentage of your reads map back to your contigs? Why do you think that is?
+For RNA from medium-grown Efaecium 98.7% of the reads mapped back on my assembly. Which is good.
+###### What potential issues can cause mRNA reads not to map properly to genes in the chromosome? Do you expect this to differ between prokaryotic and eukaryotic projects?
+For prokaryotes RNA tend to map better since there is no splicing. Mapping RNA reads is more difficult with eukaryotes.
+###### (What percentage of reads map to genes?)
+###### (How many reads do not map to genes? What does that mean? How does that relate to the type of sequencing data you are mapping?)
+###### What do you interpret from your read coverage differences across the genome?
+RNA-seq - instead of coverage we are (hopefully) seeing expression levels, some genes are expressed more than others.
+###### Do you see big differences between replicates?
+No the sample replicates (under the same conditions) follow the same patterns of gene expression.
+
+Post-Mapping
+###### What is the structure of a SAM file, and how does it relate to a BAM file?
+The SAM file contains the sequence alignment map, it tells about each query read, which contig it maps onto and where and quality score etc.. SAM and BAM share the same structure and information, the difference is that .sam is readable to humans whereas .bam is a compressed binary version readable to the computer.
+###### What is the structure of vcf and bcf files?
+VCF, variant call format, stores the information of where the SNPs are found in a genome. BCF is the compressed binary version.
+###### (How many SNPs and INDELs do you get?)
+###### (How is the quality of those variants?)
+###### (What is the difference between the variant quality, the mapping quality and the fastq quality?)
+###### (How are these variantes distributed along the genome?)
+
+HTSeq
+###### What is the distribution of the counts per gene? Are most genes expressed? How many counts would indicate that a gene is expressed?
+Some of the genes have 0 counts and the highest expressed genes have ~1million counts. I don't have a threshold number but it looks like most genes are expressed (>10 counts) 
+###### (In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data only from the read counts?)
+
+Differential Expression:
+###### If your expression results differ from those in the published article, why could it be?
+Yes my results differ slightly but I think the important genes (with the greatest difference in expression) were found.
+At this point in the pipeline I would be surprised if it didn't differ, it could be due to using different raw read files, different trimming of the raw reads, using different assemblers and options, and when the assemblies are different the mapping of RNA would also be different... 
+###### (How do the different samples and replicates cluster together?)
+###### What effect and implications has the p-value selection in the expression results?
+The p-value tells us whether our difference is significant or not.
+###### What is the q-value and how does it differ from the p-value? Which one should you use to determine if the result is statistically significant?
+The q-value acts as an adjusted p-value to remove any false discoveries.
+###### Do you need a normalization step? What would you normalize against? Does DESeq do it?
+Yes we need to normalize, one gene could be extremely high in one of our samples and really low in another replicate sample. DeSeq normalizes the counts of each gene to set a baseline/mean across all samples. 
+###### What would you do to increase the statistical power of your expression analysis?
+I could increase the number of biological samples or technical samples. 
+###### (In the metagenomics project, the data doesn’t offer enough statistical power for a differential expression analysis. Why not? What can you still tell from the data?)
